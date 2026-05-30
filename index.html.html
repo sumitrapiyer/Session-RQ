@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Research Mindshift Lesson</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#f8f7f4;color:#1a1a1a;line-height:1.6}
+.container{max-width:820px;margin:0 auto;padding:2rem 1.5rem}
+header{margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:2px solid #e0ddd8}
+header h1{font-size:26px;font-weight:600;margin-bottom:0.4rem;color:#111}
+header p{color:#666;font-size:15px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:2rem}
+nav button{font-size:12px;padding:7px 14px;border-radius:20px;border:1px solid #d0cdc8;background:#fff;color:#555;cursor:pointer;transition:all 0.15s;font-weight:500}
+nav button.active,nav button:hover{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+.section{display:none}
+.section.active{display:block}
+h2{font-size:20px;font-weight:600;margin-bottom:0.5rem;color:#111}
+h3{font-size:16px;font-weight:600;margin:1.75rem 0 0.5rem;color:#222}
+p{font-size:15px;color:#444;margin-bottom:0.75rem}
+.card{background:#fff;border:1px solid #e0ddd8;border-radius:10px;padding:1rem 1.25rem;margin-bottom:1rem}
+.card-bad{border-left:4px solid #d94f4f;border-radius:0 10px 10px 0}
+.card-good{border-left:4px solid #2a9e72;border-radius:0 10px 10px 0}
+.card-note{border-left:4px solid #7b6fd6;border-radius:0 10px 10px 0;background:#f8f7ff}
+.badge{font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;display:inline-block;margin-bottom:8px;letter-spacing:0.03em}
+.badge-bad{background:#fff0f0;color:#a33}
+.badge-good{background:#efffef;color:#1a6e3e}
+.badge-note{background:#eeecff;color:#4535a8}
+.badge-warn{background:#fff8e6;color:#7a4e00}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1rem}
+@media(max-width:600px){.row2{grid-template-columns:1fr}}
+.ex-title{font-size:13px;font-weight:600;margin-bottom:6px;color:#222}
+.cite{font-size:12px;color:#888;font-style:italic;margin-top:8px}
+.smart-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:1rem 0}
+.smart-box{text-align:center;padding:14px 6px;border-radius:8px;border:1px solid #ddd}
+.smart-letter{font-size:24px;font-weight:700}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:1rem 0}
+.flow-box{padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600;border:1px solid}
+.flow-arr{color:#aaa;font-size:18px}
+.divider{height:1px;background:#e8e5e0;margin:2rem 0}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:1rem 0}
+th{text-align:left;padding:9px 12px;background:#f2f0ec;font-weight:600;border-bottom:1px solid #ddd;color:#333}
+td{padding:9px 12px;border-bottom:1px solid #eee;vertical-align:top;color:#555}
+tr:last-child td{border-bottom:none}
+.accordion-btn{width:100%;text-align:left;background:#fff;border:1px solid #e0ddd8;border-radius:8px;padding:12px 16px;font-size:14px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;color:#222;transition:background 0.15s}
+.accordion-btn:hover{background:#f5f3ef}
+.accordion-content{display:none;padding:14px 16px;font-size:14px;line-height:1.75;color:#444;background:#f8f7f4;border-radius:0 0 8px 8px;margin-top:-6px;margin-bottom:10px;border:1px solid #e8e5e0;border-top:none}
+.accordion-content.open{display:block}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;margin-right:4px;margin-bottom:4px}
+.pill-row{display:flex;gap:6px;flex-wrap:wrap;margin:0.75rem 0}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <h1>Research mindshift: from doing to thinking</h1>
+  <p>A lesson on research design in Agentic AI &amp; EdTech — Creswell &amp; Leedy grounded · 8 sections · 4 worked examples</p>
+</header>
+
+<nav id="nav">
+  <button class="active" onclick="show('s1',this)">1. Why &amp; What</button>
+  <button onclick="show('s2',this)">2. The mindshift</button>
+  <button onclick="show('s3',this)">3. Research questions</button>
+  <button onclick="show('s4',this)">4. Hypothesis vs proposition</button>
+  <button onclick="show('s5',this)">5. Study types</button>
+  <button onclick="show('s6',this)">6. SMART criteria</button>
+  <button onclick="show('s7',this)">7. Examples: Good &amp; bad</button>
+  <button onclick="show('s8',this)">8. Common mistakes</button>
+</nav>
+
+<!-- SECTION 1 -->
+<div id="s1" class="section active">
+  <h2>Why does research design matter?</h2>
+  <p>Creswell (2014) describes research design as <em>"the intersection of philosophy, strategies of inquiry, and specific methods."</em> Leedy &amp; Ormrod (2019) call the plan the "architecture of research" — without it, you collect data looking for meaning rather than collecting meaning-bearing data.</p>
+  <div class="card card-note">
+    <span class="badge badge-note">core idea</span>
+    <p style="margin:0">Research is not a data collection exercise. It is a structured argument. Every section answers a question the reader is already asking.</p>
+  </div>
+
+  <h3>What does each section do?</h3>
+  <div class="card">
+    <div class="flow">
+      <div class="flow-box" style="background:#e6f9f1;border-color:#8dd9be;color:#115e3f">Problem</div>
+      <div class="flow-arr">→</div>
+      <div class="flow-box" style="background:#eeecff;border-color:#b0a8f0;color:#3c2f9e">RQ</div>
+      <div class="flow-arr">→</div>
+      <div class="flow-box" style="background:#e6f0fb;border-color:#8ab5e8;color:#184f96">Objective</div>
+      <div class="flow-arr">→</div>
+      <div class="flow-box" style="background:#fff8e6;border-color:#f5c96a;color:#7a4e00">Hypothesis / Proposition</div>
+      <div class="flow-arr">→</div>
+      <div class="flow-box" style="background:#edfce8;border-color:#9ed488;color:#204d10">Method</div>
+    </div>
+  </div>
+
+  <table>
+    <tr><th>Section</th><th>The reader is asking</th><th>What it must do</th></tr>
+    <tr><td><strong>Problem statement</strong></td><td>Why should I care?</td><td>Show a real gap or tension in literature or practice</td></tr>
+    <tr><td><strong>Research question</strong></td><td>What exactly are you investigating?</td><td>Narrow the problem to a researchable focus</td></tr>
+    <tr><td><strong>Objective</strong></td><td>What will you actually do?</td><td>State the action you will take to answer the RQ</td></tr>
+    <tr><td><strong>Hypothesis / Proposition</strong></td><td>What do you predict or propose?</td><td>Make an educated, testable or arguable claim</td></tr>
+    <tr><td><strong>Method</strong></td><td>How will you find out?</td><td>Justify data collection and analysis aligned to the claim</td></tr>
+  </table>
+  <p class="cite">Creswell, J.W. (2014). Research design: Qualitative, quantitative, and mixed methods approaches. SAGE. | Leedy, P.D. &amp; Ormrod, J.E. (2019). Practical research: Planning and design. Pearson.</p>
+</div>
+
+<!-- SECTION 2 -->
+<div id="s2" class="section">
+  <h2>The mindshift: from "doing" to "arguing"</h2>
+  <p>Most researchers start with a method ("I'll survey students") or a tool ("I'll use ChatGPT logs"). Creswell calls this "methods-first" thinking — and it produces research that describes without explaining.</p>
+
+  <div class="row2">
+    <div class="card card-bad">
+      <span class="badge badge-bad">old mindset</span>
+      <p style="font-size:14px;margin:0">"I want to study how AI is used in classrooms. I'll collect survey data from 200 students."</p>
+    </div>
+    <div class="card card-good">
+      <span class="badge badge-good">new mindset</span>
+      <p style="font-size:14px;margin:0">"There is a gap: we don't know if AI autonomy level moderates engagement differently across learning styles. I'll design a study that can isolate that relationship."</p>
+    </div>
+  </div>
+
+  <h3>Three questions before writing anything</h3>
+  <div class="card">
+    <p style="font-size:14px"><strong>1. What do I not know that matters?</strong> (gap → problem)<br>
+    <strong>2. What specifically will I find out?</strong> (focus → RQ)<br>
+    <strong>3. What do I think the answer is — and how will I test it?</strong> (claim → hypothesis or proposition)</p>
+  </div>
+
+  <h3>Three real starting points — same topic, different design logic</h3>
+
+  <div class="card">
+    <div class="pill-row">
+      <span class="tag" style="background:#eeecff;color:#3c2f9e">Framework development</span>
+      <span class="tag" style="background:#f0e8ff;color:#6b1f9e">Qualitative</span>
+    </div>
+    <div class="ex-title">Developing a trust framework for agentic AI tutors</div>
+    <p style="font-size:14px;margin:0">Nobody has a framework for teacher trust in autonomous agents → RQ asks how trust forms → no hypothesis (variables unknown) → grounded theory builds the framework inductively → output is a proposition-based model.</p>
+  </div>
+
+  <div class="card">
+    <div class="pill-row">
+      <span class="tag" style="background:#e6f0fb;color:#184f96">Product evaluation</span>
+      <span class="tag" style="background:#fff8e6;color:#7a4e00">Mixed methods</span>
+    </div>
+    <div class="ex-title">Evaluating an AI-powered adaptive quiz product (e.g., Khanmigo-style)</div>
+    <p style="font-size:14px;margin:0">The product is live — does it outperform standard quizzing? → RQ asks about learning outcomes → formal H₀/H₁ pairs (variables known from literature) → experimental design with control group → statistical testing.</p>
+  </div>
+
+  <div class="card">
+    <div class="pill-row">
+      <span class="tag" style="background:#fff0f0;color:#8a2020">EdTech problem</span>
+      <span class="tag" style="background:#fff0f0;color:#8a2020">GenAI ethics</span>
+    </div>
+    <div class="ex-title">GenAI-assisted writing and academic integrity</div>
+    <p style="font-size:14px;margin:0">Schools are panicking about AI plagiarism but have no data → RQ asks what student behaviours actually look like → propositions (not formal hypotheses) because this is exploratory and ethical terrain resists binary testing → thematic analysis.</p>
+  </div>
+</div>
+
+<!-- SECTION 3 -->
+<div id="s3" class="section">
+  <h2>What makes a good research question?</h2>
+  <p>Leedy &amp; Ormrod (2019) say a good RQ is focused, researchable, significant, and ethical. Creswell adds that the RQ must signal the study design — qualitative RQs use "explore/understand," quantitative use "compare/predict/relate."</p>
+
+  <table>
+    <tr><th>Type</th><th>Opening word</th><th>Signals</th><th>Example</th></tr>
+    <tr><td><strong>Descriptive</strong></td><td>What, How many, To what extent</td><td>Survey, census, frequency</td><td>What is the current level of AI adoption in Indian secondary schools?</td></tr>
+    <tr><td><strong>Exploratory</strong></td><td>How, What factors, What are</td><td>Grounded theory, ethnography</td><td>How do teachers make sense of agentic AI in their classrooms?</td></tr>
+    <tr><td><strong>Explanatory / Causal</strong></td><td>Why, To what extent does X cause</td><td>Experiment, causal inference</td><td>To what extent does AI scaffolding autonomy affect student self-regulation?</td></tr>
+    <tr><td><strong>Correlational</strong></td><td>What is the relationship between</td><td>Survey, regression</td><td>What is the relationship between prior tech experience and AI tutor engagement?</td></tr>
+    <tr><td><strong>Comparative</strong></td><td>How do X and Y differ</td><td>Quasi-experiment, ANOVA</td><td>How do outcomes differ between AI-assisted and traditional instruction?</td></tr>
+  </table>
+
+  <div class="card card-bad">
+    <span class="badge badge-bad">common mistake</span>
+    <div class="ex-title">Writing the RQ as a topic, not a question</div>
+    <p style="font-size:14px;margin:0">❌ "AI in education and its impact" — topic, not question. No research direction.<br>✅ "To what extent does AI-assisted instruction improve academic performance among Grade 9 students in urban CBSE schools over one semester?"</p>
+  </div>
+
+  <div class="card card-note">
+    <span class="badge badge-note">Creswell rule</span>
+    <p style="margin:0;font-size:14px">Your primary RQ should be broad enough to be your north star. Sub-questions narrow it to operationalisable chunks. A sub-question must never be broader than the primary.</p>
+  </div>
+</div>
+
+<!-- SECTION 4 -->
+<div id="s4" class="section">
+  <h2>Hypothesis vs proposition: the decision logic</h2>
+  <p>The choice is not personal preference — it follows from your study type and what is already known in the literature.</p>
+
+  <table>
+    <tr><th>Use this</th><th>When</th><th>Example context</th></tr>
+    <tr><td><strong>Formal H₀ / H₁</strong></td><td>Variables are measurable, prior theory exists, you are testing statistically</td><td>RCT comparing AI vs traditional instruction on test scores</td></tr>
+    <tr><td><strong>Directional hypothesis</strong></td><td>You predict the direction of effect from theory ("higher than," "more likely")</td><td>AI scaffolding will produce higher metacognitive scores than no scaffolding</td></tr>
+    <tr><td><strong>Non-directional hypothesis</strong></td><td>You expect a difference but cannot predict direction</td><td>There will be a significant difference in engagement scores between groups</td></tr>
+    <tr><td><strong>Proposition</strong></td><td>Qualitative study, framework building, exploratory design — reasoned claim, not statistical</td><td>Trust in AI tutors is shaped by transparency and cultural familiarity</td></tr>
+    <tr><td><strong>Neither</strong></td><td>Pure descriptive or phenomenological study; no prior basis for any claim</td><td>What is the lived experience of students using GenAI for homework?</td></tr>
+  </table>
+
+  <h3>Types of hypotheses — click to expand</h3>
+
+  <button class="accordion-btn" onclick="toggleAcc(this)">If–then hypothesis <span>＋</span></button>
+  <div class="accordion-content">
+    <strong>Form:</strong> If [condition / treatment], then [expected outcome].<br><br>
+    <strong>Use:</strong> Experimental and quasi-experimental designs where you control the condition.<br><br>
+    <strong>Example:</strong> If students interact with an AI agent that models metacognitive self-talk, then their self-regulation scores will increase significantly over eight weeks.<br><br>
+    <em>Leedy &amp; Ormrod (2019): the if–then structure makes the causal logic visible and forces you to think about mechanism, not just correlation.</em>
+  </div>
+
+  <button class="accordion-btn" onclick="toggleAcc(this)">Null (H₀) + alternative (H₁) hypothesis <span>＋</span></button>
+  <div class="accordion-content">
+    <strong>Form:</strong> H₀ states no effect; H₁ states the effect you expect. Both must be explicit.<br><br>
+    <strong>Example:</strong><br>
+    H₀: There is no significant difference in learning outcomes between AI-assisted and traditional instruction groups.<br>
+    H₁: Students in AI-assisted instruction demonstrate significantly higher learning outcomes than those in traditional instruction.<br><br>
+    <em>You never "prove" H₁ — you reject or fail to reject H₀. Creswell (2014), p.131.</em>
+  </div>
+
+  <button class="accordion-btn" onclick="toggleAcc(this)">One DV rule — one hypothesis per dependent variable <span>＋</span></button>
+  <div class="accordion-content">
+    <strong>Rule:</strong> Each hypothesis tests the relationship to ONE dependent variable. Multiple DVs = multiple hypotheses.<br><br>
+    ❌ <em>AI-assisted instruction will improve test scores, motivation, and attendance.</em><br><br>
+    ✅ H₁ₐ: AI-assisted instruction will produce significantly higher post-test scores than traditional instruction.<br>
+    ✅ H₁ᵦ: Students in the AI condition will report significantly higher intrinsic motivation scores at Week 10.<br><br>
+    <em>Leedy &amp; Ormrod call this "the discipline of one" — it forces conceptual clarity and makes analysis tractable.</em>
+  </div>
+
+  <button class="accordion-btn" onclick="toggleAcc(this)">Declarative hypothesis <span>＋</span></button>
+  <div class="accordion-content">
+    <strong>Form:</strong> States the expected outcome as a fact, not a question. Commits to a direction before data collection.<br><br>
+    <strong>Example:</strong> Students with higher AI literacy scores demonstrate greater engagement with agentic tutoring systems.<br><br>
+    <em>Creswell (2014) recommends declarative form in quantitative studies — it distinguishes a hypothesis from a research question.</em>
+  </div>
+
+  <button class="accordion-btn" onclick="toggleAcc(this)">Leading / confirmatory hypothesis — a warning <span>＋</span></button>
+  <div class="accordion-content">
+    A leading hypothesis is written to confirm what you already believe. It is a bias risk and a validity threat.<br><br>
+    ❌ <em>"AI will obviously improve student performance because it is personalised and intelligent."</em> — This is advocacy, not research.<br><br>
+    ✅ A well-formed H₁ can be wrong — that is a feature, not a bug. Ground it in theory and allow for disconfirmation.<br><br>
+    <em>Leedy &amp; Ormrod (2019): "A hypothesis is not a personal opinion to be defended. It is a tentative answer to be tested."</em>
+  </div>
+
+  <button class="accordion-btn" onclick="toggleAcc(this)">Proposition (for qualitative and framework studies) <span>＋</span></button>
+  <div class="accordion-content">
+    <strong>Form:</strong> A reasoned claim grounded in partial evidence or theory, offered as a lens — not statistically tested.<br><br>
+    <strong>Use:</strong> Case studies, grounded theory, phenomenology, ethnography, framework development.<br><br>
+    <strong>Example:</strong> Successful integration of agentic AI in schools depends on organisational readiness, teacher agency, and alignment with existing pedagogical values.<br><br>
+    <em>Creswell &amp; Poth (2018): In case study research, propositions direct attention to what should be examined within the case. They are lenses, not predictions.</em>
+  </div>
+</div>
+
+<!-- SECTION 5 -->
+<div id="s5" class="section">
+  <h2>Choosing the right study type</h2>
+  <p>Creswell (2014) maps three paradigms: post-positivism (quantitative), constructivism (qualitative), pragmatism (mixed). Your study type must match your worldview, your question type, and your claims.</p>
+
+  <table>
+    <tr><th>Study type</th><th>Purpose</th><th>Use hypothesis?</th><th>EdTech AI example</th></tr>
+    <tr><td><strong>Descriptive</strong></td><td>Describe what exists</td><td>No — use a research question</td><td>What percentage of Indian schools use AI-powered tools? What types?</td></tr>
+    <tr><td><strong>Exploratory</strong></td><td>Understand an unknown territory</td><td>No — propositions if anything</td><td>How do rural teachers make sense of AI tutoring tools with no prior training?</td></tr>
+    <tr><td><strong>Explanatory / Causal</strong></td><td>Establish cause–effect</td><td>Yes — H₀/H₁ or if–then</td><td>Does AI scaffolding autonomy level cause differences in metacognition? (RCT)</td></tr>
+    <tr><td><strong>Correlational</strong></td><td>Examine relationships, not causation</td><td>Yes — directional or non-directional</td><td>Is prior tech experience related to AI tutor engagement? (survey + regression)</td></tr>
+    <tr><td><strong>Framework / Theory building</strong></td><td>Generate a new conceptual model</td><td>No — propositions or none</td><td>Developing a trust model for agentic AI in K-12 (grounded theory)</td></tr>
+    <tr><td><strong>Evaluation / Product study</strong></td><td>Judge effectiveness of an intervention</td><td>Yes — formal H₀/H₁</td><td>Does Khanmigo produce better outcomes than human tutoring? (quasi-experiment)</td></tr>
+  </table>
+
+  <div class="row2">
+    <div class="card">
+      <div class="pill-row"><span class="tag" style="background:#e6f9f1;color:#115e3f">Descriptive</span><span class="tag" style="background:#e6f0fb;color:#184f96">Correlational</span></div>
+      <p style="font-size:13px;margin:0">Both can use surveys and secondary data. The difference: descriptive counts/characterises; correlational tests the strength of a relationship between two measured variables.</p>
+    </div>
+    <div class="card">
+      <div class="pill-row"><span class="tag" style="background:#eeecff;color:#3c2f9e">Exploratory</span><span class="tag" style="background:#fff0e8;color:#7a3000">Explanatory</span></div>
+      <p style="font-size:13px;margin:0">Exploratory comes first — it maps the terrain. Explanatory comes after — it tests causal claims. Don't skip exploration and jump to causation without sufficient prior literature.</p>
+    </div>
+  </div>
+
+  <div class="card card-note">
+    <span class="badge badge-note">Leedy &amp; Ormrod rule</span>
+    <p style="margin:0;font-size:14px">Correlation ≠ causation. A study finding that AI use and grades are related does NOT mean AI caused better grades. Only randomised or quasi-experimental designs with appropriate controls support causal language.</p>
+  </div>
+</div>
+
+<!-- SECTION 6 -->
+<div id="s6" class="section">
+  <h2>SMART criteria — applied to objectives and hypotheses</h2>
+  <p>SMART is often used only for objectives, but Leedy &amp; Ormrod (2019) imply the same logic applies to hypotheses — a claim that is vague, unmeasurable, or unachievable cannot be tested.</p>
+
+  <div class="smart-grid">
+    <div class="smart-box" style="background:#e6f9f1;border-color:#8dd9be">
+      <div class="smart-letter" style="color:#115e3f">S</div>
+      <div style="font-size:11px;font-weight:600;color:#1a6e3e;margin-top:4px">Specific</div>
+    </div>
+    <div class="smart-box" style="background:#eeecff;border-color:#b0a8f0">
+      <div class="smart-letter" style="color:#3c2f9e">M</div>
+      <div style="font-size:11px;font-weight:600;color:#4535a8;margin-top:4px">Measurable</div>
+    </div>
+    <div class="smart-box" style="background:#e6f0fb;border-color:#8ab5e8">
+      <div class="smart-letter" style="color:#184f96">A</div>
+      <div style="font-size:11px;font-weight:600;color:#184f96;margin-top:4px">Achievable</div>
+    </div>
+    <div class="smart-box" style="background:#fff8e6;border-color:#f5c96a">
+      <div class="smart-letter" style="color:#7a4e00">R</div>
+      <div style="font-size:11px;font-weight:600;color:#854f0b;margin-top:4px">Relevant</div>
+    </div>
+    <div class="smart-box" style="background:#fff0e8;border-color:#f5b499">
+      <div class="smart-letter" style="color:#7a2800">T</div>
+      <div style="font-size:11px;font-weight:600;color:#993c1d;margin-top:4px">Time-bound</div>
+    </div>
+  </div>
+
+  <table>
+    <tr><th>Element</th><th>Applied to hypothesis / objective</th><th>Violation example</th></tr>
+    <tr><td><strong>Specific</strong></td><td>Names the IV, DV, population, context</td><td>"AI will improve learning" — which AI? which learning? who?</td></tr>
+    <tr><td><strong>Measurable</strong></td><td>DV can be operationalised (scale, score, frequency)</td><td>"Students will feel better" — measured how?</td></tr>
+    <tr><td><strong>Achievable</strong></td><td>You can collect this data in your context and timeline</td><td>Claiming a 5-year longitudinal study in a 6-month PhD</td></tr>
+    <tr><td><strong>Relevant</strong></td><td>Addresses the gap stated in your problem statement</td><td>Hypothesis about student grades when RQ is about teacher trust</td></tr>
+    <tr><td><strong>Time-bound</strong></td><td>States when the outcome will be measured</td><td>"Over time students will improve" — how much time?</td></tr>
+  </table>
+
+  <div class="row2">
+    <div class="card card-bad">
+      <span class="badge badge-bad">not SMART</span>
+      <p style="font-size:13px;margin:0">H₁: AI will improve student performance in the long run across different types of schools.</p>
+    </div>
+    <div class="card card-good">
+      <span class="badge badge-good">SMART</span>
+      <p style="font-size:13px;margin:0">H₁: Grade 9 students using an AI adaptive quiz tool for 12 weeks will score significantly higher on post-test mathematics assessments (Cohen's d ≥ 0.3, α = 0.05) than students in the control group.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 7 -->
+<div id="s7" class="section">
+  <h2>Four worked examples: good vs bad</h2>
+
+  <h3>Example 1 — Framework development (qualitative, grounded theory)</h3>
+  <div class="pill-row">
+    <span class="tag" style="background:#eeecff;color:#3c2f9e">Framework building</span>
+    <span class="tag" style="background:#e6f9f1;color:#115e3f">Grounded theory</span>
+  </div>
+  <div class="row2">
+    <div class="card card-bad">
+      <span class="badge badge-bad">bad version</span>
+      <div class="ex-title">RQ: How does AI affect teacher trust?</div>
+      <div class="ex-title" style="margin-top:8px">H₁: AI will increase teacher trust over time.</div>
+      <p style="font-size:13px;margin:0">❌ Hypothesis imposed on an exploratory study. "Trust" undefined. No IV/DV distinction. Directional claim without theoretical basis. Leading — assumes a positive outcome.</p>
+    </div>
+    <div class="card card-good">
+      <span class="badge badge-good">good version</span>
+      <div class="ex-title">RQ: How do secondary teachers develop trust in autonomous AI agents over the first semester of adoption?</div>
+      <div class="ex-title" style="margin-top:8px">Proposition: Teacher trust is a dynamic, context-sensitive construct shaped by perceived transparency, institutional support, and prior digital experience.</div>
+      <p style="font-size:13px;margin:0">✅ Proposition, not hypothesis. Grounded theory generates the framework. Variables named but defined by the study.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <h3>Example 2 — Product/EdTech evaluation (quantitative, experimental)</h3>
+  <div class="pill-row">
+    <span class="tag" style="background:#e6f0fb;color:#184f96">Product study</span>
+    <span class="tag" style="background:#fff8e6;color:#7a4e00">Experimental</span>
+  </div>
+  <div class="row2">
+    <div class="card card-bad">
+      <span class="badge badge-bad">bad version</span>
+      <div class="ex-title">H₁: The new AI tutoring app will improve student scores, engagement, motivation, attendance, and self-confidence.</div>
+      <p style="font-size:13px;margin:0">❌ Five DVs in one hypothesis. "Self-confidence" undefined. No control comparison. No time frame. Reads as marketing copy.</p>
+    </div>
+    <div class="card card-good">
+      <span class="badge badge-good">good version</span>
+      <div class="ex-title">H₁ₐ: Grade 8 students using the AI tutor for 10 weeks will score significantly higher on mathematics post-assessments than the control group (α = 0.05).</div>
+      <div class="ex-title" style="margin-top:8px">H₁ᵦ: AI tutor students will report significantly higher intrinsic motivation (IMI subscale) at Week 10 than control group students.</div>
+      <p style="font-size:13px;margin:0">✅ One DV per hypothesis. SMART. Instrument named. Groups compared. Time-bound.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <h3>Example 3 — GenAI ethics / EdTech problem (exploratory, qualitative)</h3>
+  <div class="pill-row">
+    <span class="tag" style="background:#fff0f0;color:#8a2020">EdTech problem</span>
+    <span class="tag" style="background:#fff0f0;color:#8a2020">GenAI ethics</span>
+  </div>
+  <div class="row2">
+    <div class="card card-bad">
+      <span class="badge badge-bad">bad version</span>
+      <div class="ex-title">RQ: Is ChatGPT bad for academic integrity?</div>
+      <div class="ex-title" style="margin-top:8px">H₁: ChatGPT will cause more cheating.</div>
+      <p style="font-size:13px;margin:0">❌ Leading RQ (assumes "bad"). Binary framing. Hypothesis on a construct not yet operationalised. Causation claimed without experiment.</p>
+    </div>
+    <div class="card card-good">
+      <span class="badge badge-good">good version</span>
+      <div class="ex-title">RQ: How do undergraduate students perceive and navigate academic integrity norms when using GenAI tools for written assignments?</div>
+      <div class="ex-title" style="margin-top:8px">Proposition: Students' engagement with GenAI writing tools is shaped by institutional policy clarity, perceived detection risk, and personal academic identity — not solely by access to the tool.</div>
+      <p style="font-size:13px;margin:0">✅ Exploratory qualitative RQ. Proposition as a theoretical lens. No premature causation. Opens the problem.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <h3>Example 4 — Agentic AI &amp; self-regulation (correlational, quantitative)</h3>
+  <div class="pill-row">
+    <span class="tag" style="background:#edfce8;color:#204d10">Correlational</span>
+    <span class="tag" style="background:#e6f0fb;color:#184f96">Quantitative</span>
+  </div>
+  <div class="row2">
+    <div class="card card-bad">
+      <span class="badge badge-bad">bad version</span>
+      <div class="ex-title">H₁: Students who use agentic AI will develop better self-regulation because AI teaches them to manage themselves.</div>
+      <p style="font-size:13px;margin:0">❌ Causation from a correlational design. "Better self-regulation" undefined. Mechanism assumed in the hypothesis (circular). Not testable as stated.</p>
+    </div>
+    <div class="card card-good">
+      <span class="badge badge-good">good version</span>
+      <div class="ex-title">H₁: There is a significant positive relationship between frequency of agentic AI interaction (sessions/week) and self-regulated learning scores (MSLQ) among undergraduates (r ≥ 0.30, α = 0.05).</div>
+      <p style="font-size:13px;margin:0">✅ Correlational claim (not causal). Both variables operationalised. Effect size threshold stated. Instrument named. Direction stated without claiming causation.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 8 -->
+<div id="s8" class="section">
+  <h2>The twelve most common mistakes</h2>
+
+  <button class="accordion-btn" onclick="toggleAcc(this)">1. Writing a topic as a research question <span>＋</span></button>
+  <div class="accordion-content">❌ "AI in education" / "GenAI and students" — these are topics, not questions.<br>✅ A question must end with "?" and specify who, what, where, and how it will be studied. If you cannot tell what data would answer it, it is not a research question.</div>
+
+  <button class="accordion-btn" onclick="toggleAcc(this)">2. Mismatch between RQ type and method <span>＋</span></button>
+  <div class="accordion-content">❌ An exploratory RQ ("how do teachers experience AI?") paired with a survey and regression analysis.<br>✅ Exploratory RQs demand qualitative or mixed methods. Statistical tests require measurable variables and prior theory. The RQ should tell you the method — if it doesn't, the RQ is wrong.</div>
+
+  <button class="accordion-btn" onclick="toggleAcc(this)">3. Multiple DVs in one hypothesis <span>＋</span></button>
+  <div class="accordion-content">❌ "AI will improve scores, motivation, attendance, and wellbeing."<br>✅ One DV per hypothesis. Four outcomes = four hypotheses. Each gets its own analysis and conclusion. This is not optional — it is a validity requirement.</div>
+
+  <button class="accordion-btn" onclick="toggleAcc(this)">4. Using a formal hypothesis in a qualitative study <span>＋</span></button>
+  <div class="accordion-content">❌ A grounded theory study with H₀/H₁ — this contradicts the inductive logic of grounded theory. You cannot statistically test what you haven't yet defined.<br>✅ Use propositions as tentative lenses, or no prior claim at all. Let the data generate the theory.</div>
+
+  <button class="accordion-btn" onclick="toggleAcc(this)">5. Confusing correlation with causation <span>＋</span></button>
+  <div class="accordion-content">❌ "AI use causes better grades" — from a correlational study with no control group.<br>✅ Only randomised or quasi-experimental designs with appropriate controls can support causal language. A correlational study finds relationships, not causes. Leedy &amp; Ormrod (2019) are explicit on this — do not overstate your design.</div>
+
+  <button class="accordion-btn" onclick="toggleAcc(this)">6. Leading or advocacy-framed hypotheses <span>＋</span></button>
+  <div class="accordion-content">❌ "AI will obviously improve learning because it is personalised and intelligent."<br>✅ A hypothesis must be falsifiable. If it cannot be proven wrong, it is not a scientific hypothesis — it is an assumption dressed as research. Creswell (2014): hypothesis = tentative proposition subject to verification.</div>
+
+  <button class="accordion-btn" onclick="toggleAcc(this)">7. Vague objectives that restate the topic <span>＋</span></button>
+  <div class="accordion-content">❌ "To study AI in education." — Not an objective, it is a restatement of the topic.<br>✅ "To measure the effect of AI scaffolding frequency on self-regulated learning scores (MSLQ) among Grade 11 students in Mumbai public schools over 12 weeks using a quasi-experimental design."</div>
+
+  <button class="accordion-btn" onclick="toggleAcc(this)">8. Writing H₁ without H₀ <span>＋</span></button>
+  <div class="accordion-content">Many students write only H₁. But statistical tests test H₀. You cannot interpret a p-value without knowing what the null hypothesis was. Always state both. Creswell (2014), p.131–133: "Hypotheses in quantitative research take two forms — null and alternative."</div>
+
+  <button class="accordion-btn" onclick="toggleAcc(this)">9. Over-claiming in propositions <span>＋</span></button>
+  <div class="accordion-content">❌ "AI will transform education" as a proposition — rhetoric, not a researchable claim.<br>✅ A proposition should be specific enough that evidence from your case study or interview data can support or challenge it. If nothing could challenge it, it is an assumption, not a proposition.</div>
+
+  <button class="accordion-btn" onclick="toggleAcc(this)">10. Skipping the gap — jumping straight to design <span>＋</span></button>
+  <div class="accordion-content">If you cannot state in one sentence what the literature does NOT yet know, you have not found your gap. Without the gap, your problem statement is just a review of existing work — and your RQ has no justification. The gap is the engine of the study.</div>
+
+  <button class="accordion-btn" onclick="toggleAcc(this)">11. SMART violations in objectives <span>＋</span></button>
+  <div class="accordion-content">Objectives without a time frame, without a named instrument, or scoped beyond what one study can achieve fail the SMART test. If your objective cannot be achieved in your research timeline, rewrite it — or split your study into phases and be honest about scope.</div>
+
+  <button class="accordion-btn" onclick="toggleAcc(this)">12. Writing the hypothesis as a conclusion <span>＋</span></button>
+  <div class="accordion-content">❌ "AI improved scores by 15%" as a hypothesis — this is a finding, not a prediction.<br>✅ A hypothesis is written before the study and can be wrong. If you already know the answer, you are reporting results — not conducting research. The hypothesis must be held lightly and surrendered gracefully if data demand it.</div>
+
+  <div class="card card-note" style="margin-top:2rem">
+    <span class="badge badge-note">final thought from the books</span>
+    <p style="margin:0;font-size:14px">Creswell &amp; Creswell (2018): "Good research begins with a good question — one that is focused, researchable, and significant." Leedy &amp; Ormrod (2019): "The hypothesis is the researcher's best educated guess — held lightly, tested rigorously, and surrendered gracefully if the data demand it."</p>
+  </div>
+</div>
+
+</div>
+
+<script>
+function show(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleAcc(btn){
+  const c=btn.nextElementSibling;
+  const isOpen=c.classList.contains('open');
+  document.querySelectorAll('.accordion-content.open').forEach(el=>{
+    el.classList.remove('open');
+    el.previousElementSibling.querySelector('span').textContent='＋';
+  });
+  if(!isOpen){c.classList.add('open');btn.querySelector('span').textContent='－';}
+}
+</script>
+</body>
+</html>
